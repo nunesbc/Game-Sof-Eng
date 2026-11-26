@@ -1,4 +1,5 @@
 ﻿using ImmuneGuardian.Interfaces;
+using SharpDX.Direct2D1;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,12 +10,13 @@ namespace ImmuneGuardian.Model.InventorySystem
 {
     internal class Benznidazole : ICollectibleItem
     {
-        private int power = 100;
+        private int _power = 100;
         public string Name { get; } = "Antibiotic";
+        public bool IsSelected { get; set; } = false;
 
-        public int Use()
+        public void Use(Player player)
         {
-            return power;
+            player.Power = player.Power * _power;
         }
     }
 }

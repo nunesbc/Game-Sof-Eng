@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImmuneGuardian.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,8 @@ namespace ImmuneGuardian.Interfaces
 {
     internal interface ICellState
     {
-        public string Name { get; }
+        public static string Name { get; }
+        public void Run(Player player) { }
 
     }
 }

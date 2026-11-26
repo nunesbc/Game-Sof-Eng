@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ImmuneGuardian.Model;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +10,8 @@ namespace ImmuneGuardian.Interfaces
     internal interface ICollectibleItem
     {
         public string Name { get; }
-        public int Use();
+        public void Use(Player player);
+
+        public bool IsSelected { get; set; }
     }
 }

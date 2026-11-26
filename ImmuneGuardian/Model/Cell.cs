@@ -8,7 +8,7 @@ namespace ImmuneGuardian.Model
 {
     internal abstract class Cell
     {
-        public abstract void Attack();
+        public abstract void Attack(Player player, Enemy enemy);
 
     }
 }

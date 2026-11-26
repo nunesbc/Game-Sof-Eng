@@ -8,7 +8,7 @@ namespace ImmuneGuardian.Model
 {
     internal class Eosinophils : Cell
     {
-        public override void Attack()
+        public override void Attack(Player player, Enemy enemy)
         {
             Shoot();
         }

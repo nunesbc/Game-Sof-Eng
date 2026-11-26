@@ -8,11 +8,14 @@ namespace ImmuneGuardian.Model
 {
     internal class Lymphocytes : Cell
     {
-        public override void Attack()
+        public override void Attack(Player player, Enemy enemy)
         {
-            Phagocytosis();
+            Phagocytosis(player, enemy);
         }
 
-        private void Phagocytosis() { }
+        private void Phagocytosis(Player player, Enemy enemy)
+        {
+            enemy.Attack(player);
+        }
     }
 }

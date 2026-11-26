@@ -19,14 +19,16 @@ namespace ImmuneGuardian.Model.InventorySystem
             }
         }
 
-        public int Use(ICollectibleItem item)
+        public void Use(Player player)
         {
-            if (item == null || !itens.Contains(item))
+            foreach(ICollectibleItem item in itens)
             {
-                return 0;
+                if(item.IsSelected)
+                {
+                    item.Use(player);
+                    this.Delete(item);
+                }
             }
-            this.Delete(item);
-            return item.Use();
         }
         private void Delete(ICollectibleItem item)
         {

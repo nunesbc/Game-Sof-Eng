@@ -1,4 +1,5 @@
 ﻿using ImmuneGuardian.Interfaces;
+using ImmuneGuardian.Model.States;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,12 +10,12 @@ namespace ImmuneGuardian.Model.InventorySystem
 {
     internal class Antiallergic : ICollectibleItem
     {
-        private int power = 20;
         public string Name { get; } = "Antiallergic";
+        public bool IsSelected { get; set; } = false;
 
-        public int Use()
+        public void Use(Player player)
         {
-            return power;
+            player.SetCellState(new NormalState());
         }
     }
 }

@@ -8,6 +8,9 @@ namespace ImmuneGuardian
     {
         private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
+        private Texture2D _textureLinfocity;
+        private Rectangle _deelRectangle;
+        private int schuifOp_X = 0;
 
         public Game1()
         {
@@ -19,6 +22,7 @@ namespace ImmuneGuardian
         protected override void Initialize()
         {
             // TODO: Add your initialization logic here
+            _deelRectangle = new Rectangle(schuifOp_X, 0, 334, 384);
 
             base.Initialize();
         }
@@ -26,6 +30,7 @@ namespace ImmuneGuardian
         protected override void LoadContent()
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
+            _textureLinfocity = Content.Load<Texture2D>("linfocity_sprite");
 
             // TODO: use this.Content to load your game content here
         }
@@ -43,6 +48,9 @@ namespace ImmuneGuardian
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
+            _spriteBatch.Begin();
+            _spriteBatch.Draw(_textureLinfocity, new Vector2(0, 0), _deelRectangle, Color.White);
+            _spriteBatch.End();
 
             // TODO: Add your drawing code here
 

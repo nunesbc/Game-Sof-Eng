@@ -9,12 +9,13 @@ namespace ImmuneGuardian.Model.InventorySystem
 {
     internal class Vaccine : ICollectibleItem
     {
-        private int power = 50;
+        private int _power = 50;
         public string Name { get; } = "Antibiotic";
+        public bool IsSelected { get; set; } = false;
 
-        public int Use()
+        public void Use(Player player)
         {
-            return power;
+            player.Power = player.Power + _power;
         }
     }
 }

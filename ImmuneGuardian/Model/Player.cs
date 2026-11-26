@@ -12,9 +12,19 @@ namespace ImmuneGuardian.Model
     {
         private int _level = 1;
         private int _power = 1;
-        public Inventory inventory; 
+        public Inventory inventory;
+        public int Live { get; set; } = 10;
         public Cell Character { get; private set; }
-        public ICellState State { get; private set; }
+        public ICellState State { get; set; }
+
+        public int Power
+        {
+            get { return _power; }
+            set
+            {
+                _power = value;
+            }
+        }
         public Player(Cell initialCharacter)
         {
             Character = initialCharacter;
@@ -28,9 +38,20 @@ namespace ImmuneGuardian.Model
         {
             State = state;
         }
-        public void Attack()
+        public void Attack(Enemy enemiy)
         {
-            Character.Attack();
+            Character.Attack(this, enemiy);
         }
+
+        public void TakeDamage(int demage)
+        {
+            Live = Live - demage;
+        }
+
+        public void UseInventory()
+        {
+            inventory.Use(this);
+        }
+        
     }
 }

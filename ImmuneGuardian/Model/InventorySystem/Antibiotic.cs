@@ -1,4 +1,5 @@
 ﻿using ImmuneGuardian.Interfaces;
+using SharpDX.Direct2D1;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,12 +11,13 @@ namespace ImmuneGuardian.Model.InventorySystem
 {
     internal class Antibiotic : ICollectibleItem
     {
-        private int power = 10;
+        private int _power = 10;
         public string Name { get; } = "Antibiotic";
+        public bool IsSelected { get; set; } = false;
 
-        public int Use()
+        public void Use(Player player)
         {
-            return power;
+            player.Power = player.Power + _power;
         }
     }
 }
